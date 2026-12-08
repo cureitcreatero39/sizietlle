@@ -1,0 +1,22 @@
+[package]
+name = "sizietlle"
+version = "0.1.0"
+description = "Sizietlle: verifiable financial compatibility between Solana protocols"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "sizietlle"
+
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "=1.1.2", features = ["allow-missing-optionals", "anchor-debug", "event-cpi", "init-if-needed", "lazy-account"] }
+solana-program = "=3.0.0"

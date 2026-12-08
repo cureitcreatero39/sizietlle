@@ -1,0 +1,24 @@
+[package]
+name = "prediction-market"
+version = "0.1.0"
+edition = "2021"
+description = "Fixture subject program for the Sizietlle off-chain checker: a minimal binary prediction market"
+
+# Standalone: this crate is not part of the anchor workspace at the repo root
+# (whose members are programs/*), and cargo must not try to adopt it.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+# Deliberately pays half of the declared amount. Used to demonstrate that the
+# checker really refutes a claim instead of trusting the source.
+underpay = []
+
+[dependencies]
+solana-program = "3.0.0"
+
+[profile.release]
+overflow-checks = true

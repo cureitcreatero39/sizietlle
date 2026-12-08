@@ -1,0 +1,13 @@
+{
+  "artifactHash": "f4313b3a8529e674836315950fb7827177f4cc73b3b8eac2bb8252d84887a5c5",
+  "artifactSignature": "bcc3fd9f060fc2b7ba4e0c99638b99c52e3cdb24cb1bd4e0f699c8cd193d496ca323ec115ff0c1e2437afe8ce871f7257e8c795af361beb6cc2e6c8cf3876900",
+  "assumptionsHash": "e944ea14b9492595428b55f9c00795f25732ba3c19d21927881212aea2a47466",
+  "checkerEd25519Pubkey": "699ddd228a6a76bfaa639feb9ef8fc888df321e125075c696a9b360a0b08744e",
+  "codeHash": "a015de45907a9e311203b18adcebe987b12f79a87c5a1daee11979c457464e06",
+  "instruction": "publish_signed_manifest",
+  "note": "artifactHash is sha256 of artifact.json's canonical JSON; artifact.borsh.hash is a different value and is not the on-chain binding",
+  "program": "sizietlle",
+  "propertyHash": "ce739ef7d76d26a90061e5b5d149a4b34ccb828dd2a150d7ef3b9cc085a4f51c",
+  "subjectProgram": "72JuvDAvRRt2YG3DQtSzm3LZH8mW5k7GunjkF1RgDa2C",
+  "verdict": "undetermined"
+}

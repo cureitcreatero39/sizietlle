@@ -1,0 +1,31 @@
+{
+  "check": "payout_floor",
+  "codeHash": "a015de45907a9e311203b18adcebe987b12f79a87c5a1daee11979c457464e06",
+  "computeBudgetExceeded": false,
+  "evaluation": "scenario=execution:undetermined:unsupported=no_vm_backend__rebuild_with_--features_litesvm-backend_to_run_the_subject_s_bytecode__src/exec.rs_explains_why_the_backend_is_optional_",
+  "maxComputeUnits": 200000,
+  "programSize": 36912,
+  "requiredScenarios": [
+    "payout/true",
+    "payout/false"
+  ],
+  "scenarioBudget": 32,
+  "scenarios": [
+    {
+      "attempted": false,
+      "balances": [],
+      "compute_units": 0,
+      "cpi": [],
+      "declared_payout": 0,
+      "failure": null,
+      "logs": [],
+      "payout_sink": "",
+      "payout_source": null,
+      "scenario_id": "execution",
+      "unsupported": "no_vm_backend__rebuild_with_--features_litesvm-backend_to_run_the_subject_s_bytecode__src/exec.rs_explains_why_the_backend_is_optional_"
+    }
+  ],
+  "subjectPath": "/mnt/d/проект/checker/fixtures/prediction-market/target/deploy/prediction_market.so",
+  "subjectProgram": "72JuvDAvRRt2YG3DQtSzm3LZH8mW5k7GunjkF1RgDa2C",
+  "truncated": false
+}

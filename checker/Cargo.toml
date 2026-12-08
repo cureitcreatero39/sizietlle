@@ -1,0 +1,63 @@
+[package]
+name = "sizietlle-checker"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Minimal off-chain checker: executes a subject program's real bytecode on LiteSVM and emits a signed Sizietlle proof artifact"
+
+# Standalone workspace: the repo root workspace only contains programs/*, and
+# this crate must not be adopted by it (that would change `anchor build`).
+[workspace]
+
+[lib]
+name = "sizietlle_checker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "checker"
+path = "src/main.rs"
+
+[features]
+default = []
+# The LiteSVM VM backend. Off by default because the agave 3.x runtime cannot be
+# resolved offline in every environment (see src/exec.rs); with it enabled the
+# checker executes the subject's bytecode for real.
+litesvm-backend = [
+    "dep:litesvm",
+    "dep:solana-account",
+    "dep:solana-address",
+    "dep:solana-instruction",
+    "dep:solana-keypair",
+    "dep:solana-message",
+    "dep:solana-signer",
+    "dep:solana-transaction",
+    "dep:solana-transaction-error",
+]
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+borsh = { version = "1", features = ["derive"] }
+ed25519-dalek = "2"
+
+litesvm = { version = "0.15.0", optional = true }
+solana-account = { version = "4", optional = true }
+solana-address = { version = "2", optional = true }
+solana-instruction = { version = "3", optional = true }
+solana-keypair = { version = "3", optional = true }
+solana-message = { version = "4", optional = true }
+solana-signer = { version = "3", optional = true }
+solana-transaction = { version = "4", optional = true }
+solana-transaction-error = { version = "3", optional = true }
+
+# The environment this crate is built in has no network access, so the exact
+# solana crate generation is pinned through the committed Cargo.lock. Note that
+# the cached crate set still cannot compile litesvm 0.15: agave-feature-set 4.1.2
+# requires solana-pubkey 4.3.0 (wincode 0.6) while the only cached
+# solana-message 4.3.0 derives wincode 0.5 over AccountMeta/Instruction. The
+# backend therefore needs `solana-message >= 4.4` from the network (see
+# src/exec.rs). Do not run `cargo update` blindly: it can move the default build
+# onto a generation this cache does not have.
+
